@@ -59,3 +59,19 @@ Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/
 ---
 
 <sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>
+
+
+# Development mode (with auto-reload)
+npm run develop
+
+# Build for production
+npm run build
+
+# Start production server
+npm run start
+
+# Generate new API
+npx strapi generate
+
+# Check system info
+npx strapi info
