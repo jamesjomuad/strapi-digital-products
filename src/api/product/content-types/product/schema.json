@@ -7,20 +7,52 @@
     "displayName": "Products"
   },
   "options": {
-    "draftAndPublish": true
+    "draftAndPublish": false
   },
   "pluginOptions": {},
   "attributes": {
-    "name": { "type": "string", "required": true },
-    "description": { "type": "text" },
-    "sku": { "type": "string", "unique": true },
-    "price": { "type": "decimal", "required": true },
-    "cost": { "type": "decimal" },
-    "stock": { "type": "integer", "default": 0 },
-    "low_stock_threshold": { "type": "integer", "default": 5 },
-    "category": { "type": "relation", "relation": "manyToOne", "target": "api::category.category" },
-    "image": { "type": "media", "multiple": false },
-    "taxable": { "type": "boolean", "default": true },
-    "active": { "type": "boolean", "default": true }
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text"
+    },
+    "sku": {
+      "type": "string",
+      "unique": true
+    },
+    "price": {
+      "type": "decimal",
+      "required": true
+    },
+    "cost": {
+      "type": "decimal"
+    },
+    "stock": {
+      "type": "integer",
+      "default": 0
+    },
+    "low_stock_threshold": {
+      "type": "integer",
+      "default": 5
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false
+    },
+    "taxable": {
+      "type": "boolean",
+      "default": true
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
   }
 }
