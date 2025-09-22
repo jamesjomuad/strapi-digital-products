@@ -1,0 +1,26 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orders",
+  "info": {
+    "singularName": "order",
+    "pluralName": "orders",
+    "displayName": "Orders"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "order_number": { "type": "string", "unique": true },
+    "customer": { "type": "relation", "relation": "manyToOne", "target": "api::customer.customer" },
+    "items": { "type": "json" },
+    "subtotal": { "type": "decimal" },
+    "tax_amount": { "type": "decimal" },
+    "discount_amount": { "type": "decimal" },
+    "total": { "type": "decimal", "required": true },
+    "status": { "type": "enumeration", "enum": ["pending", "completed", "cancelled", "refunded"] },
+    "payment_method": { "type": "enumeration", "enum": ["cash", "card", "transfer"] },
+    "payment_status": { "type": "enumeration", "enum": ["pending", "paid", "failed"] },
+    "notes": { "type": "text" }
+  }
+}
