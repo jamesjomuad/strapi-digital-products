@@ -33,9 +33,6 @@
       "relation": "manyToOne",
       "target": "api::product.product"
     },
-    "stripe_price_id": {
-      "type": "string"
-    },
     "active": {
       "type": "boolean",
       "default": true
