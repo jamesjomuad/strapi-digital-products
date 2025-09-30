@@ -37,11 +37,6 @@
       "type": "integer",
       "default": 5
     },
-    "category": {
-      "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::category.category"
-    },
     "image": {
       "type": "media",
       "multiple": false
@@ -53,6 +48,12 @@
     "active": {
       "type": "boolean",
       "default": true
+    },
+    "subscription": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::subscription.subscription",
+      "inversedBy": "product"
     }
   }
 }

@@ -4,7 +4,7 @@
   "info": {
     "singularName": "subscription",
     "pluralName": "subscriptions",
-    "displayName": "Subscription"
+    "displayName": "Subscriptions"
   },
   "options": {
     "draftAndPublish": false
@@ -12,30 +12,42 @@
   "pluginOptions": {},
   "attributes": {
     "name": {
-      "type": "string",
-      "required": true
-    },
-    "billing_cycle": {
-      "type": "enumeration",
-      "required": true,
-      "enum": [
-        "weekly",
-        "monthly",
-        "annual"
-      ]
-    },
-    "price": {
-      "type": "decimal",
-      "required": true
+      "type": "string"
     },
     "product": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::product.product"
     },
-    "active": {
-      "type": "boolean",
-      "default": true
+    "users_permissions_user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "subscription"
+    },
+    "start_date": {
+      "type": "datetime"
+    },
+    "end_date": {
+      "type": "datetime"
+    },
+    "state": {
+      "type": "enumeration",
+      "enum": [
+        "active",
+        "suspended",
+        "canceled",
+        "expired"
+      ]
+    },
+    "billing_day": {
+      "type": "integer"
+    },
+    "payments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::payment.payment",
+      "mappedBy": "subscription"
     }
   }
 }
